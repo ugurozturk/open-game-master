@@ -50,6 +50,7 @@ export const gameSettingsSchema = z.object({
       cover: z.boolean().default(true),
     })
     .default({ monsters: true, narration: true, cover: true }),
+  soloScenario: z.literal("isekai").optional(),
   genre: z.enum(GENRES).default("high_fantasy"),
   appearanceTheme: z.enum(["genre", ...APPEARANCE_THEME_IDS]).default("genre"),
   customGenreText: z.string().trim().max(500).default(""),

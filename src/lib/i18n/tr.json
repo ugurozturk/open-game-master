@@ -1,5 +1,14 @@
 {
   "messages": {
+    "Isekai — choose your power in the white room": "Isekai — Beyaz odada gücünü seç",
+    "Name your character first.": "Önce karakterine bir isim ver.",
+    "White room": "Beyaz oda",
+    "Your unique power": "Benzersiz yeteneğin",
+    "Speak your wish": "Dileğini söyle",
+    "Waiting for the storyteller…": "Anlatıcı yanıtlıyor…",
+    "Your wish could not be saved. Try again.": "Dileğin kaydedilemedi. Tekrar dene.",
+    "An Isekai power": "Bir Isekai yeteneği",
+    "Training subject": "Eğitim konusu",
     " Anything still owed is asked for on the {step} step.": " Kalan seçimler {step} adımında istenir.",
     " and ": " ve ",
     " and {count} more": " ve {count} tane daha",

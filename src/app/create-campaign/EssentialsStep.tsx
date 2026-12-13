@@ -13,7 +13,7 @@ import { DmModeField, TitleField, WorldPackField } from "@/app/create-campaign/I
 import { CampaignLengthField, CharacterRulesFields, PartyBasics } from "@/app/create-campaign/PartyFields";
 import { SheetRows } from "@/app/create-campaign/SheetRows";
 import { WorldDetailsFields, WorldFields } from "@/app/create-campaign/WorldFields";
-import type { StepProps } from "@/app/create-campaign/draft";
+import { offersIsekai, type StepProps } from "@/app/create-campaign/draft";
 import { groupProps, type GroupControl } from "@/app/create-campaign/groups";
 import { characterSummary, prepSummary, worldSummary } from "@/app/create-campaign/summaries";
 import { useT } from "@/lib/locale";
@@ -50,6 +50,19 @@ export function EssentialsStep(
       <DmModeField draft={draft} patch={patch} gates={gates} showBackendProbe={props.showBackendProbe} />
       <PartyBasics draft={draft} patch={patch} gates={gates} />
       <WorldFields draft={draft} patch={patch} gates={gates} active={active} onPickGenre={props.onPickGenre} />
+
+      {offersIsekai(draft, gates.solo) && (
+        <div className="space-y-2">
+          <label className="flex items-center gap-2">
+            <input type="checkbox" checked={draft.isekai} onChange={(event) => patch({ isekai: event.target.checked, ...(event.target.checked ? { startingLevel: 1 } : {}) })} />
+            {t("Isekai — choose your power in the white room")}
+          </label>
+          {draft.isekai && <label className="block">{t("Character name")}
+            <input className="cc-input block" value={draft.heroName} maxLength={60}
+              onChange={(event) => patch({ heroName: event.target.value })} />
+          </label>}
+        </div>
+      )}
 
       <div className="cc-group-head pt-1">
         <span className="cc-eyebrow">{t("More about this campaign")}</span>

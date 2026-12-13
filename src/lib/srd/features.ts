@@ -536,6 +536,7 @@ export function populateFeaturesForClasses(
   feats?: string[],
   extras?: SubclassExtras,
 ): SheetFeature[] {
+  if (classes.length === 1 && classes[0].id === "isekai") return existing.filter((feature) => feature.source === "story");
   const granted: SheetFeature[] = [];
   for (const entry of classes) {
     granted.push(

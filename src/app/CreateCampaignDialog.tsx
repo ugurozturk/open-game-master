@@ -11,7 +11,7 @@ import { submitContentImport } from "@/app/workshop/ContentImportPicker";
 import type { CampaignDefaults, CampaignDefaultSettings } from "@/lib/campaign-defaults";
 import { groupByFranchise, type WorldPackSummary } from "@/lib/worlds/summary";
 import type { Genre } from "@/lib/schemas/game-settings";
-import { applyPack, clearPack, DEFAULT_DRAFT, type CampaignDraft, type WizardGates } from "@/app/create-campaign/draft";
+import { applyPack, clearPack, DEFAULT_DRAFT, offersIsekai, type CampaignDraft, type WizardGates } from "@/app/create-campaign/draft";
 import { appDefaultSettings, applyDefaults, defaultsFromDraft } from "@/app/create-campaign/defaults";
 import { DefaultsBar, DefaultsDialog, DefaultsPanel, type DefaultsActions, type StartFrom } from "@/app/create-campaign/DefaultsFields";
 import { presetTheme } from "@/app/create-campaign/portals";
@@ -421,6 +421,7 @@ export function CreateCampaignDialog({
       </button>
     </div>
   ) : null;
+  const needsHero = offersIsekai(draft, solo) && draft.isekai && !draft.heroName.trim();
   const hasTitle = draft.title.trim().length > 0;
 
   const steps = [
@@ -450,8 +451,8 @@ export function CreateCampaignDialog({
           />
         </>
       ),
-      canContinue: hasTitle,
-      blocker: hasTitle ? null : solo ? t("Name the adventure first.") : t("Name the campaign first."),
+      canContinue: hasTitle && !needsHero,
+      blocker: needsHero ? t("Name your character first.") : hasTitle ? null : solo ? t("Name the adventure first.") : t("Name the campaign first."),
       onBlocked: () => titleRef.current?.focus(),
     },
     {

@@ -14,7 +14,7 @@ export type Lifestyle = (typeof LIFESTYLES)[number];
 
 export type DowntimeProgress = {
   crafting?: { item: string; srdName?: string; valueCp: number; progressCp: number; tool: string };
-  training?: { subject: string; kind: "language" | "tool"; days: number };
+  training?: { subject: string; kind: "language" | "tool" | "power"; days: number };
   recuperating?: { days: number };
   research?: { topic: string; days: number };
 };
@@ -145,7 +145,7 @@ export function normalizeBetween(record: Record<string, unknown>): BetweenState 
         if (value.training && typeof value.training.subject === "string") {
           progress.training = {
             subject: text(value.training.subject, 60),
-            kind: value.training.kind === "tool" ? "tool" : "language",
+            kind: value.training.kind === "power" ? "power" : value.training.kind === "tool" ? "tool" : "language",
             days: num(value.training.days, 1000),
           };
         }

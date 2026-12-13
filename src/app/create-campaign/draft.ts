@@ -18,6 +18,8 @@ import type {
 // here, so scripts/test-create-campaign-options.mjs keeps one file to audit.
 export type CampaignDraft = {
   dmMode: DmModeSetting;
+  isekai: boolean;
+  heroName: string;
   title: string;
   description: string;
   theme: string;
@@ -87,8 +89,14 @@ export type CampaignDraft = {
   voiceChat: GameSettings["voice"];
 };
 
+export function offersIsekai(draft: CampaignDraft, solo: boolean) {
+  return solo && draft.dmMode === "ai" && draft.genre === "high_fantasy" && !draft.worldPack;
+}
+
 export const DEFAULT_DRAFT: CampaignDraft = {
   dmMode: "ai",
+  isekai: false,
+  heroName: "",
   title: "",
   description: "",
   theme: "",

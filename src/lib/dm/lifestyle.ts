@@ -124,7 +124,7 @@ export type DowntimeEntry = {
   tool?: string;
   helperIds?: string[];
   subject?: string;
-  kind?: "language" | "tool";
+  kind?: "language" | "tool" | "power";
   topic?: string;
   recover?: "advantage" | "end_effect";
   organization?: boolean;
@@ -185,6 +185,13 @@ export function downtimeProblem(campaign: Campaign, sheet: CharacterSheet, entry
     const subject = entry.subject?.trim();
     if (!subject) {
       return { error: "Training needs the language or tool to learn (subject) and whether it is a language or a tool (kind).", retry: true };
+    }
+    if (entry.kind === "power") {
+      if (sheet.class !== "isekai") return { error: "Only an Isekai character learns powers through training.", refused: "rules" };
+      if (sheet.features.length >= 80 || sheet.features.some((feature) => textKey(feature.name) === textKey(subject))) {
+        return { error: "This character already knows the power or has no room for another feature.", refused: "rules" };
+      }
+      return null;
     }
     const known = entry.kind === "tool"
       ? (sheet.proficiencies.tools ?? []).some((tool) => textKey(tool) === textKey(subject))
@@ -261,8 +268,8 @@ export function spendDowntime(campaign: Campaign, turnId: string, entry: Downtim
   }
   if (entry.activity === "training" && entry.subject) {
     const subject = entry.subject.trim();
-    const kind = entry.kind === "tool" ? "tool" : "language";
-    const training = progress.training && textKey(progress.training.subject) === textKey(subject) ? progress.training : { subject, kind, days: 0 };
+    const kind = entry.kind ?? "language";
+    const training = progress.training?.kind === kind && textKey(progress.training.subject) === textKey(subject) ? progress.training : { subject, kind, days: 0 };
     const affordable = Math.min(days, Math.floor(purseOf(getSheetById(sheet.id) ?? sheet) / 100));
     pay(campaign.id, getSheetById(sheet.id) ?? sheet, affordable * 100, `training in ${subject}`);
     const total = Math.min(250, training.days + affordable);
@@ -274,13 +281,16 @@ export function spendDowntime(campaign: Campaign, turnId: string, entry: Downtim
       const proficiencies = kind === "tool"
         ? { ...fresh.proficiencies, tools: [...(fresh.proficiencies.tools ?? []), subject].slice(0, 12) }
         : { ...fresh.proficiencies, languages: [...(fresh.proficiencies.languages ?? []), subject].slice(0, 12) };
-      patchSheetAudited(campaign.id, fresh.id, { proficiencies }, {
+      const patch = kind === "power" ? { features: [...fresh.features, {
+        name: subject, source: "story" as const, powerOrigin: "training" as const, powerText: subject,
+      }] } : { proficiencies };
+      patchSheetAudited(campaign.id, fresh.id, patch, {
         kind: "training",
         reason: "250 days of training",
         delta: { subject, kind },
       });
       delete progress.training;
-      lines.push(`${sheet.name} completes 250 days of training: they ${kind === "tool" ? "are proficient with" : "speak"} ${subject}.`);
+      lines.push(`${sheet.name} completes 250 days of training: they ${kind === "power" ? "learn" : kind === "tool" ? "are proficient with" : "speak"} ${subject}.`);
     } else {
       progress.training = { ...training, kind, days: total };
       lines.push(`${sheet.name} trains in ${subject}: ${total} of 250 days.`);

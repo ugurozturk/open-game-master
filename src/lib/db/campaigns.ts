@@ -728,7 +728,7 @@ export function updateGameSettings(
   if (!campaign) {
     return null;
   }
-  const merged = normalizeGameSettings({ ...campaign.gameSettings, ...patch });
+  const merged = normalizeGameSettings({ ...campaign.gameSettings, ...patch, soloScenario: campaign.gameSettings.soloScenario });
   getDatabase()
     .prepare(`UPDATE campaigns SET game_settings_json = ?, updated_at = ? WHERE id = ?`)
     .run(JSON.stringify(merged), nowIso(), campaignId);

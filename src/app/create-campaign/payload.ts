@@ -1,4 +1,4 @@
-import type { CampaignDraft, WizardGates } from "@/app/create-campaign/draft";
+import { offersIsekai, type CampaignDraft, type WizardGates } from "@/app/create-campaign/draft";
 import { normalizeSafety } from "@/lib/dm/safety-logic";
 
 // What leaves for POST /api/campaigns: every setting the creator collects,
@@ -54,7 +54,9 @@ export function campaignPayload(draft: CampaignDraft, { solo, aiNarrates }: Pick
     worldPack,
     voiceChat,
   } = draft;
+  const isekai = draft.isekai && offersIsekai(draft, solo);
   return {
+    ...(isekai ? { isekaiHero: draft.heroName.trim() } : {}),
     title: title.trim(),
     description: description.trim(),
     theme: theme.trim(),
@@ -62,6 +64,7 @@ export function campaignPayload(draft: CampaignDraft, { solo, aiNarrates }: Pick
     startingLevel,
     difficulty,
     gameSettings: {
+      ...(isekai ? { soloScenario: "isekai" } : {}),
       dmMode,
       genre,
       customGenreText: customGenreText.trim(),

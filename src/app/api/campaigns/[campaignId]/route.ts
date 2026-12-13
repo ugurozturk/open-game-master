@@ -337,6 +337,9 @@ export async function PATCH(
     // offered. Asking seat by seat also closes a hole the old sheet count
     // had: a companion's sheet made up the numbers for a player who had none.
     const lobbySheets = listSheets(campaignId);
+    if (campaign.gameSettings.soloScenario === "isekai") {
+      return Response.json({ error: "Choose your power in the white room first." }, { status: 409 });
+    }
     const blocker = lobbyBlocker(
       en,
       seats,

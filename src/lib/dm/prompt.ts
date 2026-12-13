@@ -695,6 +695,7 @@ export function describeSheet(
   const featureList = sheet.features?.length
     ? sheet.features
         .map((feature) => {
+          if (feature.powerOrigin) return JSON.stringify({ power: feature.name, effect: feature.powerText ?? feature.name, origin: feature.powerOrigin });
           // A multiclass feature's gloss comes from its granting class.
           const owner = feature.classId ?? sheet.class;
           const ownerSubclass =

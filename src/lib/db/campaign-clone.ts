@@ -70,7 +70,8 @@ export function cloneCampaign(
           maxPlayers: source.maxPlayers,
           startingLevel: source.startingLevel,
           difficulty: source.difficulty,
-          gameSettings: source.gameSettings,
+          // A prep clone leaves behind the character and the white-room conversation.
+          gameSettings: { ...source.gameSettings, soloScenario: undefined },
         });
 
   // The story's spine lives in columns rather than rows, so the import never

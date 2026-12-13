@@ -17,6 +17,7 @@ export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 const createCampaignSchema = z.object({
+  isekaiHero: z.string().trim().min(1).max(60).optional(),
   title: z.string().trim().min(1).max(80),
   description: z.string().trim().max(CAMPAIGN_DESCRIPTION_MAX).default(""),
   theme: z.string().trim().max(120).default(""),
@@ -136,6 +137,19 @@ export async function POST(request: Request) {
   } else if (narratorIsAi(gameSettings.dmMode ?? "ai") && !storyteller) {
     return Response.json({ error: requestT(request)(NO_STORYTELLER_MESSAGE), reason: "no_storyteller" }, { status: 409 });
   }
-  const campaign = createCampaign(user.id, { ...parsed.data, gameSettings });
+  const input = { ...parsed.data, gameSettings };
+  if (gameSettings.soloScenario && !input.isekaiHero) return Response.json({ error: "Name your Isekai character." }, { status: 400 });
+  if (input.isekaiHero && (input.maxPlayers !== 1 || gameSettings.genre !== "high_fantasy" || gameSettings.worldPack || gameSettings.dmMode !== "ai")) {
+    return Response.json({ error: "Isekai needs a solo High Fantasy adventure with an AI storyteller." }, { status: 400 });
+  }
+  let campaign: Campaign;
+  if (input.isekaiHero) {
+    const { createIsekai } = await import("@/lib/starter/isekai");
+    const created = await createIsekai(user.id, input, input.isekaiHero);
+    if (created instanceof Response) return created;
+    campaign = created;
+  } else {
+    campaign = createCampaign(user.id, input);
+  }
   return Response.json({ campaign: publicCampaign(campaign) }, { status: 201 });
 }

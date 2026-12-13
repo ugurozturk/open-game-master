@@ -25,6 +25,7 @@ import { characterViewFrom } from "@/app/campaigns/[campaignId]/character-view-l
 // is. Either shows behind the same table skeleton as the snapshot.
 const loadLobby = () => import("@/app/campaigns/[campaignId]/Lobby");
 const loadSessionView = () => import("@/app/campaigns/[campaignId]/SessionView");
+const WhiteRoom = lazy(() => import("./WhiteRoom").then((module) => ({ default: module.WhiteRoom })));
 const Lobby = lazy(() => loadLobby().then((module) => ({ default: module.Lobby })));
 const SessionView = lazy(() => loadSessionView().then((module) => ({ default: module.SessionView })));
 // The character builder, a view of this page (?view=character): its own
@@ -174,6 +175,9 @@ function CampaignScreen({ state, refresh, table }: { state: CampaignState; refre
     refresh();
   }, [campaignId, refresh]);
   let screen;
+  if (state.campaign?.status === "lobby" && state.campaign.gameSettings.soloScenario === "isekai") {
+    return <WhiteRoom campaignId={campaignId} messages={state.messages} refresh={refresh} />;
+  }
   if (character) {
     screen = (
       <CharacterScreen

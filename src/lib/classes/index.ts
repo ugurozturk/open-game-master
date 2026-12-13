@@ -92,8 +92,17 @@ export const CUSTOM_CLASS_FEATURES: Record<string, CustomFeatureTable> = Object.
   ]),
 );
 
+// Only the solo prologue creates this class. The general builder lists CUSTOM_CLASSES.
+export const ISEKAI_CLASS: CustomClass = {
+  id: "isekai", name: "Isekai", genres: ["high_fantasy"], hitDie: 8, saves: [],
+  casterType: "none", spellAbility: null, armor: [], weapons: [], tools: [],
+  skillChoices: { count: 0, from: [] }, spellListFrom: null, knownCaster: false, castingLabel: null,
+  blurb: "A traveler reborn at eighteen. Honor their chosen power exactly as written. Resolve its effects with the available game tools or through the story. Further powers can be learned through downtime training (kind: power).",
+};
+
 // A setting class, or one made in the workshop (src/lib/classes/workshop-registry.ts).
 export function findCustomClass(id: string): CustomClass | null {
+  if (id === "isekai") return ISEKAI_CLASS;
   return CUSTOM_CLASSES.find((entry) => entry.id === id) ?? workshopClassDef(id)?.klass ?? null;
 }
 

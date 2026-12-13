@@ -28,7 +28,7 @@ import {
   type StartingWealthSetting,
 } from "@/lib/schemas/game-settings-options";
 import { FieldLabel, ToggleCard } from "@/app/create-campaign/fields";
-import type { StepProps } from "@/app/create-campaign/draft";
+import { offersIsekai, type StepProps } from "@/app/create-campaign/draft";
 import { useT } from "@/lib/locale";
 
 // How many, how strong, how hard. A solo table has no player count
@@ -47,7 +47,7 @@ export function PartyBasics({ draft, patch, gates }: StepProps) {
       ) : null}
       <div className="block">
         <FieldLabel>{t("Start level")}</FieldLabel>
-        <NumberStepper min={1} max={20} value={draft.startingLevel} onChange={(startingLevel) => patch({ startingLevel })} label={t("Start level")} />
+        <NumberStepper min={1} max={draft.isekai && offersIsekai(draft, solo) ? 1 : 20} value={draft.startingLevel} onChange={(startingLevel) => patch({ startingLevel })} label={t("Start level")} />
       </div>
       <label className={cn("block", !solo && "col-span-2 sm:col-span-1")}>
         <FieldLabel>

@@ -11,6 +11,7 @@ import {
   searchSpells,
   spellNameMatches,
 } from "@/lib/content";
+import { ISEKAI_CLASS } from "@/lib/classes";
 import { getContentDb } from "@/lib/content/db";
 import { packRaceOptions, srdRaceFor } from "@/lib/content/race-options";
 import {
@@ -59,6 +60,7 @@ const AUTHORED_FEATS = (authoredFeatsJson as { feats: FeatFacts[] }).feats;
 // shelf); a forgotten one still answers for the sheet that holds it.
 export function classGrantsFor(classId: string, authors?: string | string[]): ClassGrants | null {
   const id = textKey(classId);
+  if (id === ISEKAI_CLASS.id) return ISEKAI_CLASS;
   // The bundled row first: it is the one the engines' own tables are keyed
   // by, and the pack's copy of an SRD class says the same in prose.
   const bundled = srdClassOptions().find((option) => option.id === id);

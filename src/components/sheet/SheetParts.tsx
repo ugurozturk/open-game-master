@@ -415,7 +415,7 @@ export function FeatureChips({
   background,
   raceId,
 }: {
-  features: Array<{ name: string; source?: string; level?: number; classId?: string }>;
+  features: Array<{ name: string; source?: string; level?: number; classId?: string; powerText?: string; powerOrigin?: string }>;
   classId: string;
   subclass?: string | null;
   // The sheet's background id: a content-pack background's feature opens
@@ -443,9 +443,9 @@ export function FeatureChips({
                 ? backgroundFeatureName(feature.name, locale)
                 : classFeatureName(feature.classId ?? classId, feature.name, locale),
         icon: { kind: "feature" as const, key: feature.name, family: `class-${classId.toLowerCase()}` },
-        note: feature.source === "story" ? t("(story)") : undefined,
+        note: feature.powerOrigin === "white_room" ? t("White room") : feature.powerOrigin === "training" ? t("Training") : feature.source === "story" ? t("(story)") : undefined,
         meta: feature.level ? t("Level {level}", { level: feature.level }) : undefined,
-        text: describeFeature(classId, subclass ?? "", feature.name, locale) ?? undefined,
+        text: feature.powerText ?? describeFeature(classId, subclass ?? "", feature.name, locale) ?? undefined,
         reference: backgroundFeatureReference(feature, background, classId, subclass ?? "") ?? undefined,
       }))}
     />

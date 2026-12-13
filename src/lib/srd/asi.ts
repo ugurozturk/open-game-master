@@ -7,6 +7,7 @@ export const ASI_LEVELS = [4, 8, 12, 16, 19] as const;
 // SRD 5.1: a fighter improves twice more (6 and 14) and a rogue once more
 // (10). Every other class, the setting classes included, keeps the five.
 const CLASS_ASI_LEVELS: Record<string, readonly number[]> = {
+  isekai: [],
   fighter: [4, 6, 8, 12, 14, 16, 19],
   rogue: [4, 8, 10, 12, 16, 19],
 };

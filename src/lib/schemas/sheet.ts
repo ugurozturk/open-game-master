@@ -370,6 +370,8 @@ export const sheetFeatureSchema = z.object({
     .transform((value) => value.slice(0, 80)),
   source: z.enum(["class", "race", "background", "feat", "choice", "story"]).default("story"),
   level: z.number().int().min(1).max(20).optional(),
+  powerOrigin: z.enum(["white_room", "training"]).optional(),
+  powerText: z.string().trim().min(1).max(2000).optional(),
   // Which class granted a "class"-sourced feature; absent = the primary
   // class. Set on regrant so level-scaled features (Sneak Attack, Martial
   // Arts) resolve against the granting class's level on multiclass sheets.
